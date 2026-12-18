@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO Utama -->
+  <title>Muhammad Faishal Akrom — Portofolio Informatika</title>
+  <meta name="description" content="Portofolio Muhammad Faishal Akrom, mahasiswa Informatika Universitas Siliwangi. Proyek pengembangan web, sistem komputer, UI/UX, dan pengalaman organisasi.">
+  <meta name="author" content="Muhammad Faishal Akrom">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f6f6f2" id="metaThemeColor">
+  <!-- Sesuaikan nama repository jika berbeda saat deploy ke GitHub Pages -->
+  <link rel="canonical" href="https://faishalakrom.github.io/pais-personal-portfolio/">
+
+  <!-- Open Graph (Preview WhatsApp, LinkedIn, Discord) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Muhammad Faishal Akrom — Portfolio">
+  <meta property="og:description" content="Mahasiswa Informatika Universitas Siliwangi yang tertarik pada pengembangan web, sistem komputer, dan pengalaman digital.">
+  <meta property="og:url" content="https://faishalakrom.github.io/pais-personal-portfolio/">
+  <meta property="og:image" content="https://faishalakrom.github.io/pais-personal-portfolio/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Muhammad Faishal Akrom — Portfolio">
+  <meta name="twitter:description" content="Mahasiswa Informatika Universitas Siliwangi — Web, Computer Systems & UI/UX.">
+  <meta name="twitter:image" content="https://faishalakrom.github.io/pais-personal-portfolio/assets/og-preview.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/og-preview.jpg">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Preload foto background hero -->
+  <link rel="preload" as="image" href="assets/faishal-candid.webp" type="image/webp" fetchpriority="high">
+
+  <!-- Anti-FOUC Dark/Light Mode -->
+  <script>
+    (function () {
+      let theme = 'light';
+      try {
+        const saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#121614' : '#f6f6f2');
+    })();
+  </script>
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Muhammad Faishal Akrom",
+      "jobTitle": "Mahasiswa Informatika",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universitas Siliwangi"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Tasikmalaya",
+        "addressCountry": "ID"
+      },
+      "email": "mailto:f.akrom212@gmail.com",
+      "url": "https://faishalakrom.github.io/pais-personal-portfolio/"
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Loading Transition -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-content">
+      <span class="loader-wordmark">faishal<span>.</span></span>
+      <span class="loader-bar"><span></span></span>
+    </div>
+  </div>
+
+  <!-- Reading Progress Line -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Skip Link Aksesibilitas -->
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Header & Scroll-Spy Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="wordmark" href="#home" aria-label="Faishal, kembali ke atas">faishal<span>.</span></a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#about" data-nav="about">Tentang</a>
+        <a href="#projects" data-nav="projects">Proyek</a>
+        <a href="#experience" data-nav="experience">Pengalaman</a>
+        <a href="#contact" data-nav="contact">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan tema gelap" aria-pressed="false" title="Ganti tema">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Buka navigasi">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== HERO SECTION (LATAR FOTO CANDID) ==================== -->
+    <section class="hero" aria-labelledby="hero-title" id="home">
+      <div class="hero-visual" aria-hidden="true">
+        <img
+          src="assets/faishal-candid.webp"
+          alt=""
+          class="hero-backdrop-image"
+          id="heroBackdropImg"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <div class="hero-blur-stack">
+          <span class="blur-layer layer-1"></span>
+          <span class="blur-layer layer-2"></span>
+          <span class="blur-layer layer-3"></span>
+          <span class="blur-layer layer-4"></span>
+        </div>
+        <div class="hero-visual-fade"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>PORTOFOLIO PERSONAL</span>
+            <span class="eyebrow-year">2026</span>
+          </p>
+
+          <p class="hello">Halo, saya</p>
+          <h1 id="hero-title">
+            Muhammad<br>
+            <em>Faishal Akrom</em><span class="name-period">.</span>
+          </h1>
+
+          <p class="hero-role">
+            Mahasiswa Informatika <span>/</span> Universitas Siliwangi
+          </p>
+
+          <p class="hero-description">
+            Saya tertarik pada pengembangan web, sistem komputer, dan desain antarmuka. Saya belajar dengan membangun proyek, menguji ide, dan terlibat dalam berbagai kegiatan.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects" data-ripple>
+              <span>Lihat proyek</span>
+              <span class="btn-icon" aria-hidden="true">↘</span>
+            </a>
+            <a class="plain-link" href="#about">
+              <span>Kenali saya</span>
+              <span class="btn-icon" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>Tasikmalaya, Indonesia</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>Informatika · Angkatan 2025</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span class="availability"><span class="pulse-dot" aria-hidden="true"></span>Terbuka untuk kolaborasi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-side-note" aria-hidden="true">
+        <span>DESIGNING · BUILDING · LEARNING</span>
+        <span class="side-note-line"></span>
+      </div>
+    </section>
+
+    <!-- ==================== 01 TENTANG SAYA (+ FOTO FORMAL) ==================== -->
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-label"><span>01</span> TENTANG SAYA</div>
+
+        <div class="about-grid">
+          <figure class="about-photo-block about-portrait-card">
+            <div class="about-portrait-frame">
+              <img
+                src="assets/faishal-profile.webp"
+                alt="Foto formal Muhammad Faishal Akrom mengenakan kemeja putih"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="portrait-blur-fade" aria-hidden="true"></div>
+            </div>
+            <figcaption>
+              <span>MUHAMMAD FAISHAL AKROM</span>
+              <span>01 — PROFILE</span>
+            </figcaption>
+          </figure>
+
+          <div class="about-content">
+            <div class="about-heading">
+              <h2 id="about-title">Belajar memahami teknologi, lalu menggunakannya untuk <em>membuat sesuatu.</em></h2>
+            </div>
+
+            <div class="about-body">
+              <p>Ketertarikan saya pada komputer tumbuh sejak kecil. Sekarang, saya mengembangkannya melalui studi Informatika, proyek perkuliahan, dan eksplorasi mandiri.</p>
+              <p>Saya masih berada dalam proses belajar. Saya tertarik pada bagaimana sebuah sistem bekerja, bagaimana antarmuka membantu orang menyelesaikan tugas, dan bagaimana ide bisa diwujudkan menjadi produk digital.</p>
+
+              <div class="about-details">
+                <div>
+                  <span>PENDIDIKAN</span>
+                  <strong>Informatika</strong>
+                  <small>Universitas Siliwangi</small>
+                </div>
+                <div>
+                  <span>FOKUS SAAT INI</span>
+                  <strong>Web &amp; Computer Systems</strong>
+                  <small>Belajar melalui proyek</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 HAL YANG DIPELAJARI ==================== -->
+    <section class="section skills-section section-alt" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-label"><span>02</span> HAL YANG SAYA PELAJARI</div>
+
+        <div class="skills-intro">
+          <h2 id="skills-title">Area yang sedang<br><em>saya kembangkan.</em></h2>
+          <p>Daftar ini menggambarkan fokus belajar saat ini, bukan klaim bahwa semuanya sudah saya kuasai.</p>
+        </div>
+
+        <div class="skills-list">
+          <article class="spotlight-card">
+            <span class="skill-index">01</span>
+            <h3>Web Development</h3>
+            <p>HTML, CSS, JavaScript, dan dasar membangun website yang responsif, cepat, dan mudah digunakan.</p>
+            <span class="skill-status">SEDANG DIPELAJARI</span>
+          </article>
+
+          <article class="spotlight-card">
+            <span class="skill-index">02</span>
+            <h3>UI/UX &amp; Interface Design</h3>
+            <p>Struktur informasi, alur pengguna, tipografi editorial, dan antarmuka yang jelas serta konsisten.</p>
+            <span class="skill-status">EKSPLORASI</span>
+          </article>
+
+          <article class="spotlight-card">
+            <span class="skill-index">03</span>
+            <h3>Computer Systems</h3>
+            <p>Konsep sistem operasi, pengelolaan memori, penjadwalan, dan analisis algoritma dasar.</p>
+            <span class="skill-status">PERKULIAHAN</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 PROYEK INTERAKTIF ==================== -->
+    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-label"><span>03</span> PROYEK PILIHAN</div>
+
+        <div class="section-heading-row">
+          <h2 id="projects-title">Beberapa hal yang<br><em>pernah saya bangun.</em></h2>
+
+          <div class="filter-controls" role="group" aria-label="Filter kategori proyek">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
+            <button class="filter-btn" type="button" data-filter="systems" aria-pressed="false">Systems</button>
+            <button class="filter-btn" type="button" data-filter="webapp" aria-pressed="false">Web App</button>
+            <button class="filter-btn" type="button" data-filter="uiux" aria-pressed="false">UI/UX</button>
+          </div>
+        </div>
+
+        <div class="project-gallery" id="projectGallery">
+          <article class="project-card spotlight-card" data-category="systems" data-project="memory">
+            <button class="project-open" type="button" data-project="memory" aria-label="Lihat detail proyek Memory Manager">
+              <div class="project-image">
+                <img
+                  src="assets/memory-manager.webp"
+                  alt="Tampilan halaman utama aplikasi Memory Manager dengan pilihan algoritma FIFO, LRU, dan Optimal"
+                  width="960"
+                  height="608"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="project-chip">ACADEMIC PROJECT</span>
+                <span class="image-open" aria-hidden="true">↗</span>
+              </div>
+
+              <div class="project-content">
+                <div class="project-topline">
+                  <span>PROJECT 01</span>
+                  <span>SIMULATION</span>
+                </div>
+                <h3>Memory Manager</h3>
+                <p>Aplikasi pembelajaran pengelolaan memori komputer menggunakan algoritma FIFO, LRU, dan Optimal dengan simulasi interaktif.</p>
+                <div class="project-tags">
+                  <span>Operating Systems</span>
+                  <span>Algorithms</span>
+                  <span>Simulation</span>
+                </div>
+                <span class="card-cta">Lihat studi kasus <span aria-hidden="true">→</span></span>
+              </div>
+            </button>
+          </article>
+
+          <article class="project-card spotlight-card" data-category="webapp" data-project="smarthome">
+            <button class="project-open" type="button" data-project="smarthome" aria-label="Lihat detail proyek SmartHome Dashboard">
+              <div class="project-image">
+                <img
+                  src="assets/smarthome.webp"
+                  alt="Dashboard SmartHome menampilkan ringkasan perangkat, suhu, konsumsi energi, dan navigasi rumah virtual"
+                  width="960"
+                  height="608"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="project-chip">WEB APPLICATION</span>
+                <span class="image-open" aria-hidden="true">↗</span>
+              </div>
+
+              <div class="project-content">
+                <div class="project-topline">
+                  <span>PROJECT 02</span>
+                  <span>DASHBOARD</span>
+                </div>
+                <h3>SmartHome Dashboard</h3>
+                <p>Dashboard rumah pintar untuk memantau rumah virtual, perangkat, suhu, konsumsi energi, dan otomatisasi simulasi.</p>
+                <div class="project-tags">
+                  <span>Dashboard</span>
+                  <span>Smart Home</span>
+                  <span>Virtual Data</span>
+                </div>
+                <span class="card-cta">Lihat studi kasus <span aria-hidden="true">→</span></span>
+              </div>
+            </button>
+          </article>
+
+          <article class="project-card spotlight-card project-card-wide" data-category="uiux" data-project="warung">
+            <button class="project-open project-open-wide" type="button" data-project="warung" aria-label="Lihat detail studi kasus Warung SRC Bu Elin">
+              <div class="project-mockup-warung" aria-hidden="true">
+                <div class="mock-bar">
+                  <span></span><span></span><span></span>
+                  <small>src-buelin.concept</small>
+                </div>
+                <div class="mock-body">
+                  <span class="mock-eyebrow">KONSEP LAYANAN LOKAL</span>
+                  <strong>Warung SRC Bu Elin</strong>
+                  <div class="mock-rows">
+                    <div><span>Beras Premium 5kg</span><b>Rp 74.000</b></div>
+                    <div><span>Minyak Goreng 1L</span><b>Stok ada</b></div>
+                    <div class="mock-btn">Kirim Daftar via WhatsApp →</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-content">
+                <div class="project-topline">
+                  <span>PROJECT 03</span>
+                  <span>UI/UX CASE STUDY</span>
+                </div>
+                <h3>Warung SRC Bu Elin</h3>
+                <p>Konsep layanan web untuk membantu pelanggan mengecek harga dan stok, menyusun daftar belanja melalui WhatsApp, serta menghubungi penjaga warung dengan alur yang sederhana.</p>
+                <div class="project-tags">
+                  <span>UI/UX Research</span>
+                  <span>User Flow</span>
+                  <span>WhatsApp Ordering</span>
+                </div>
+                <span class="card-cta">Lihat konsep <span aria-hidden="true">→</span></span>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 PENGALAMAN ==================== -->
+    <section class="section experience-section section-alt" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-label"><span>04</span> PENGALAMAN</div>
+
+        <div class="section-heading-row">
+          <h2 id="experience-title">Belajar juga terjadi<br><em>di luar kelas.</em></h2>
+          <p>Pengalaman kerja dan kegiatan organisasi memberi saya kesempatan untuk belajar bertanggung jawab, berkomunikasi, dan bekerja bersama orang lain.</p>
+        </div>
+
+        <div class="experience-list">
+          <details class="experience-item experience-featured" open>
+            <summary class="experience-summary">
+              <div class="experience-date">
+                <span>2026</span>
+                <span class="badge-new">TERBARU</span>
+              </div>
+              <div class="experience-main">
+                <h3>Penanggung Jawab Lomba Esports &amp; Divisi Keamanan</h3>
+                <p class="experience-place">Dies Natalis Universitas Siliwangi 2026</p>
+                <div class="role-chips">
+                  <span>PJ Lomba Esports</span>
+                  <span>Divisi Keamanan</span>
+                </div>
+              </div>
+              <span class="experience-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="experience-detail">
+              <p>Memegang dua peran sekaligus dalam rangkaian Dies Natalis 2026: mengoordinasikan teknis dan alur pelaksanaan lomba esports dari persiapan hingga pertandingan selesai, sekaligus bertugas pada divisi keamanan untuk menjaga ketertiban area acara dan kelancaran mobilitas peserta maupun penonton.</p>
+              <ul>
+                <li>Mengatur koordinasi panitia, jadwal pertandingan, dan regulasi kompetisi esports.</li>
+                <li>Menjaga keamanan lokasi kegiatan, kontrol arus pengunjung, serta penanganan situasi darurat bersama tim.</li>
+              </ul>
+            </div>
+          </details>
+
+          <article class="experience-item experience-row">
+            <div class="experience-date">JAN — MAR</div>
+            <div class="experience-main">
+              <h3>Penjaga Rental PlayStation</h3>
+              <p class="experience-place">Galaxy PS · Pengalaman operasional</p>
+              <p>Membantu menjaga rental PlayStation dan menangani kegiatan operasional sehari-hari.</p>
+            </div>
+          </article>
+
+          <article class="experience-item experience-row">
+            <div class="experience-date">2024</div>
+            <div class="experience-main">
+              <h3>Gema Babussalam</h3>
+              <p class="experience-place">Kaderisasi · Ketua Pelaksana Bakti Sosial</p>
+              <p>Terlibat dalam kegiatan organisasi dan pelaksanaan bakti sosial ke Yayasan Hifdul Mursalin.</p>
+            </div>
+          </article>
+
+          <article class="experience-item experience-row">
+            <div class="experience-date">2023 — 2024</div>
+            <div class="experience-main">
+              <h3>Divisi Logistik Qurban</h3>
+              <p class="experience-place">SMAN 1 Tasikmalaya</p>
+              <p>Mendukung kebutuhan logistik dalam kegiatan Qurban sekolah.</p>
+            </div>
+          </article>
+
+          <article class="experience-item experience-row">
+            <div class="experience-date">2025 — SEKARANG</div>
+            <div class="experience-main">
+              <h3>Kegiatan Kemahasiswaan Informatika</h3>
+              <p class="experience-place">Universitas Siliwangi</p>
+              <p>Terlibat dalam sejumlah kepanitiaan dan kegiatan mahasiswa di tingkat jurusan maupun fakultas.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 PENCAPAIAN ==================== -->
+    <section class="section achievements-section" aria-labelledby="achievements-title">
+      <div class="container">
+        <div class="section-label"><span>05</span> PENCAPAIAN</div>
+
+        <div class="section-heading-row">
+          <h2 id="achievements-title">Catatan dari<br><em>berbagai kesempatan.</em></h2>
+          <p>Beberapa hasil kompetisi dan kegiatan yang pernah saya ikuti.</p>
+        </div>
+
+        <div class="achievement-list">
+          <article>
+            <span class="achievement-year">2026</span>
+            <div>
+              <h3>Kompetisi Sains Online (KSOB)</h3>
+              <p>Bidang Matematika</p>
+            </div>
+            <strong class="medal-badge">Medali Emas</strong>
+          </article>
+          <article>
+            <span class="achievement-year">2026</span>
+            <div>
+              <h3>Olimpiade Sains Antar Indonesia (OSAI)</h3>
+              <p>Bidang Bahasa Inggris</p>
+            </div>
+            <strong class="medal-badge">Medali Perak</strong>
+          </article>
+          <article>
+            <span class="achievement-year">2025</span>
+            <div>
+              <h3>Dies Natalis Universitas Siliwangi</h3>
+              <p>Kompetisi Mobile Legends</p>
+            </div>
+            <strong class="medal-badge">Juara 2</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 KONTAK ==================== -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div class="section-label"><span>06</span> KONTAK</div>
+
+        <div class="contact-layout">
+          <div class="contact-copy">
+            <h2 id="contact-title">Terbuka untuk diskusi<br>dan <em>kolaborasi.</em></h2>
+            <p>Saya terbuka untuk kesempatan magang, proyek web atau UI/UX, maupun percakapan santai seputar teknologi dan pengembangan digital.</p>
+
+            <div class="contact-actions">
+              <a class="button button-light" href="mailto:f.akrom212@gmail.com" data-ripple>
+                <span>Email saya</span>
+                <span class="btn-icon" aria-hidden="true">↗</span>
+              </a>
+              <a class="button button-outline-light" href="https://wa.me/6285819879317" target="_blank" rel="noreferrer" data-ripple>
+                <span>WhatsApp</span>
+                <span class="btn-icon" aria-hidden="true">↗</span>
+              </a>
+              <a class="button button-outline-light" href="assets/cv-faishal.pdf" download data-ripple>
+                <span>Unduh CV</span>
+                <span class="btn-icon" aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-panel">
+            <div class="contact-email-box">
+              <span class="mono-label">EMAIL LANGSUNG</span>
+              <div class="email-row">
+                <a href="mailto:f.akrom212@gmail.com">f.akrom212@gmail.com</a>
+                <button class="copy-email-btn" id="copyEmailBtn" type="button" data-email="f.akrom212@gmail.com" aria-label="Salin alamat email">
+                  <span class="copy-label">Salin</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="social-grid">
+              <!-- Profil GitHub dan LinkedIn -->
+              <a class="social-link" href="https://github.com/FaishalAkrom" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                <span>GitHub</span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a class="social-link" href="https://id.linkedin.com/in/faishal-akrom-009452361" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.75 0h3.84v1.57h.05c.53-1.01 1.84-2.07 3.79-2.07 4.05 0 4.8 2.67 4.8 6.13v5.87h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"/></svg>
+                <span>LinkedIn</span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="#home">faishal<span>.</span></a>
+      <p>Dibuat dengan HTML, CSS, dan JavaScript.</p>
+      <a href="#home">Kembali ke atas ↑</a>
+      <span class="copyright">© <span id="footerYear">2026</span> Muhammad Faishal Akrom</span>
+    </div>
+  </footer>
+
+  <!-- Native Modal Detail Proyek -->
+  <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <span class="mono-label" id="modalMeta">PROJECT 01 · SYSTEMS</span>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail proyek">✕</button>
+      </div>
+
+      <div class="modal-visual" id="modalVisual"></div>
+
+      <div class="modal-body">
+        <h3 id="modalTitle" tabindex="-1">Judul Proyek</h3>
+        <p class="modal-desc" id="modalDesc"></p>
+        <ul class="modal-details" id="modalDetails"></ul>
+        <p class="modal-note" id="modalNote" hidden></p>
+        <div class="project-tags" id="modalTags"></div>
+
+        <div class="modal-footer">
+          <div class="modal-nav">
+            <button class="modal-step" id="modalPrev" type="button">← Sebelumnya</button>
+            <button class="modal-step" id="modalNext" type="button">Berikutnya →</button>
+          </div>
+          <a class="button button-primary button-sm" id="modalFullLink" href="#" target="_blank" rel="noreferrer" hidden>
+            <span>Buka gambar penuh</span>
+            <span class="btn-icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Floating Back to Top + Circular SVG Scroll Progress -->
+  <a class="back-to-top" id="backToTop" href="#home" aria-label="Kembali ke atas">
+    <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="progress-ring-track" cx="22" cy="22" r="20"></circle>
+      <circle class="progress-ring-bar" id="backToTopRing" cx="22" cy="22" r="20"></circle>
+    </svg>
+    <span class="back-arrow" aria-hidden="true">↑</span>
+  </a>
+</body>
+</html>
