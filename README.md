@@ -1,60 +1,53 @@
-# Personal Portfolio — Muhammad Faishal Akrom
+# Portofolio Personal — Muhammad Faishal Akrom
 
-Website portofolio pribadi menggunakan HTML, CSS, dan JavaScript murni. Tidak membutuhkan framework atau proses build.
+Website portofolio statis milik **Muhammad Faishal Akrom**, mahasiswa Informatika **Universitas Siliwangi**, Tasikmalaya. Dibangun menggunakan HTML, CSS, dan JavaScript murni tanpa framework tambahan.
 
-## Menjalankan di laptop
+🔗 **Live Demo:** https://faishalakrom.github.io/Muhammad-Faishal-Akrom-personal-portfolio/
 
-1. Ekstrak folder `pais-personal-portfolio`.
-2. Buka folder tersebut di Visual Studio Code.
-3. Buka `index.html` menggunakan Live Server, atau buka langsung di browser.
+## Fitur Utama
 
-## Struktur folder
+- Desain responsif untuk desktop maupun mobile.
+- Mode terang dan gelap (tersimpan otomatis di `localStorage`).
+- Hero dengan foto latar dan efek *progressive blur* serta *parallax* ringan.
+- Transisi animasi scroll per section dan dukungan `prefers-reduced-motion`.
+- Navigasi *scroll-spy* dengan indikator kapsul yang mengikuti kursor dan section aktif.
+- Filter kategori proyek (`Semua`, `Systems`, `Web App`, `UI/UX`) dan modal detail proyek (`<dialog>`).
+- Efek *spotlight* kartu, fokus hover halus, dan efek magnet ringan pada tombol.
+- Indikator progres baca, tombol kembali ke atas dengan ring progres SVG, serta salin email cepat dengan notifikasi toast.
+
+## Proyek yang Ditampilkan
+
+- **Memory Manager** — Simulasi pembelajaran pengelolaan memori komputer dengan algoritma FIFO, LRU, dan Optimal.
+- **SmartHome Dashboard** — Dashboard rumah pintar berbasis web menggunakan data simulasi virtual.
+- **Warung SRC Bu Elin** — Konsep studi kasus UI/UX layanan lokal dengan alur daftar belanja ke WhatsApp.
+
+## Struktur Folder
 
 ```text
-pais-personal-portfolio/
-├── assets/
-│   ├── faishal-profile.webp
-│   ├── faishal-candid.webp
-│   ├── memory-manager.webp
-│   └── smarthome.webp
-├── index.html
-├── styles.css
-├── script.js
-├── favicon.svg
-└── README.md
+Muhammad-Faishal-Akrom-personal-portfolio/
+├── index.html          # Struktur konten, profil, proyek, pengalaman, dan kontak
+├── styles.css          # Variabel tema terang/gelap, layout responsif, dan animasi
+├── script.js           # Interaktivitas tema, navigasi, filter, modal, dan scroll reveal
+├── favicon.svg         # Ikon tab browser
+├── .nojekyll           # Mencegah GitHub Pages memproses site dengan Jekyll
+├── README.md
+└── assets/
+    ├── faishal-candid.webp
+    ├── faishal-profile.webp
+    ├── memory-manager.webp
+    └── smarthome.webp
 ```
 
-## Fitur antarmuka
+## Menjalankan secara Lokal
 
-- Layout responsif untuk desktop dan mobile.
-- Foto profil pada hero dengan efek fade dan blur bertahap di bagian bawah.
-- Animasi masuk pada hero dan reveal saat bagian halaman digulir.
-- Transisi hover pada tombol, kartu proyek, pengalaman, dan navigasi.
-- Indikator progres halaman dan tombol kembali ke atas.
-- Mode terang/gelap dengan preferensi yang disimpan di browser.
-- Navigasi mobile dan penanda menu berdasarkan bagian yang sedang dibaca.
-- Dukungan `prefers-reduced-motion` untuk pengguna yang membatasi animasi.
+Clone repository ini, lalu buka `index.html` langsung di browser atau jalankan dengan ekstensi **Live Server** di VS Code:
 
-## Mengubah konten
+```bash
+git clone [https://github.com/FaishalAkrom/Muhammad-Faishal-Akrom-personal-portfolio.git](https://github.com/FaishalAkrom/Muhammad-Faishal-Akrom-personal-portfolio.git)
+```
 
-- Teks profil, pengalaman, pencapaian, dan deskripsi proyek ada di `index.html`.
-- Warna, ukuran, jarak, dan layout ada di `styles.css`.
-- Navigasi, tema, animasi scroll, dan progres halaman ada di `script.js`.
-- Foto dan screenshot proyek ada di folder `assets/`.
+## Kontak
 
-## Catatan konten
-
-- Proyek Website Pembelajaran Kalkulus tidak dicantumkan.
-- Screenshot Memory Manager dan SmartHome berasal dari gambar yang diberikan.
-- SmartHome dijelaskan sebagai dashboard rumah virtual dengan data simulasi, bukan koneksi ke perangkat rumah sungguhan.
-- Warung SRC Bu Elin dicantumkan sebagai studi kasus UI/UX berbasis teks; belum ada screenshot antarmuka.
-- Pengalaman Dies Natalis Universitas Siliwangi 2026 ditulis sebagai Penanggung Jawab Lomba Esports dan Divisi Keamanan.
-- Periksa kembali bulan/tahun pengalaman Galaxy PS dan rincian kepanitiaan sebelum website dipublikasikan.
-
-## Publikasi dengan GitHub Pages
-
-1. Buat repository baru di GitHub.
-2. Upload seluruh isi folder ini ke root repository.
-3. Buka **Settings → Pages**.
-4. Pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu simpan.
-5. Buka URL GitHub Pages yang muncul setelah deployment selesai.
+- **Email:** f.akrom212@gmail.com
+- **GitHub:** [@FaishalAkrom](https://github.com/FaishalAkrom)
+- **LinkedIn:** [Faishal Akrom](https://id.linkedin.com/in/faishal-akrom-009452361)
